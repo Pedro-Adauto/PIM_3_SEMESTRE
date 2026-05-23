@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tela de Compra</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f8f1f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .checkout {
+      width: 90%;
+      max-width: 950px;
+      background: white;
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .produto {
+      background: #ffd6e6;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .produto img {
+      width: 280px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .produto h2 {
+      color: #c5367d;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .produto p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .preco {
+      color: #2ea44f;
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .pagamento {
+      padding: 40px;
+    }
+
+    .pagamento h2 {
+      color: #c5367d;
+      margin-bottom: 25px;
+    }
+
+    .campo {
+      margin-bottom: 20px;
+    }
+
+    .campo label {
+      display: block;
+      margin-bottom: 8px;
+      color: #444;
+      font-weight: bold;
+    }
+
+    .campo input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .campo input:focus {
+      border-color: #d63384;
+    }
+
+    .linha {
+      display: flex;
+      gap: 15px;
+    }
+
+    .btn-comprar {
+      width: 100%;
+      padding: 16px;
+      background: #d63384;
+      border: none;
+      border-radius: 14px;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .btn-comprar:hover {
+      background: #bb2d73;
+      transform: scale(1.02);
+    }
+
+    .metodos {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .metodo {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #f3bfd3;
+      border-radius: 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      color: #c5367d;
+    }
+
+    .metodo:hover {
+      background: #ffe3ef;
+    }
+
+    @media (max-width: 768px) {
+      .checkout {
+        grid-template-columns: 1fr;
+      }
+
+      .produto img {
+        width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="checkout">
+
+    <div class="produto">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop" alt="Bolo de Chocolate">
+
+      <h2>Bolo de Chocolate</h2>
+
+      <p>Bolo artesanal com cobertura cremosa e recheio especial.</p>
+
+      <div class="preco">R$ 89,90</div>
+    </div>
+
+    <div class="pagamento">
+      <h2>Finalizar Compra</h2>
+
+      <div class="metodos">
+        <div class="metodo">Cartão</div>
+        <div class="metodo">Pix</div>
+        <div class="metodo">Dinheiro</div>
+      </div>
+
+      <div class="campo">
+        <label>Nome Completo</label>
+        <input type="text" placeholder="Digite seu nome">
+      </div>
+
+      <div class="campo">
+        <label>Email</label>
+        <input type="email" placeholder="Digite seu email">
+      </div>
+
+      <div class="campo">
+        <label>Endereço</label>
+        <input type="text" placeholder="Rua, número e bairro">
+      </div>
+
+      <div class="campo">
+        <label>Número do Cartão</label>
+        <input type="text" placeholder="0000 0000 0000 0000">
+      </div>
+
+      <div class="linha">
+        <div class="campo">
+          <label>Validade</label>
+          <input type="text" placeholder="MM/AA">
+        </div>
+
+        <div class="campo">
+          <label>CVV</label>
+          <input type="text" placeholder="123">
+        </div>
+      </div>
+
+      <button class="btn-comprar">
+        Finalizar Pedido
+      </button>
+    </div>
+
+  </div>
+
+</body>
+</html>
+
+

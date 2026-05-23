@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Confeitaria Doce Sabor</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="topo">
+
+        <!-- LOGO -->
+
+        <div class="logo">
+
+            <img src="./img/confeitaria.jpg"
+                 alt="Logo da confeitaria">
+
+        </div>
+
+        <!-- PESQUISA -->
+
+        <div class="pesquisa">
+
+            <input type="text"
+                   id="txtPesquisa"
+                   placeholder="Pesquisar produto ou categoria"
+                   aria-label="Pesquisar produto ou categoria">
+
+            <button aria-label="Pesquisar">
+
+                <i class="fa fa-search"></i>
+
+            </button>
+
+        </div>
+
+        <!-- LOGIN E CARRINHO -->
+
+        <div class="menu-direita">
+
+            <a href="#"
+               id="btnLogin"
+               onclick="abrirLogin()">
+
+                Login
+
+            </a>
+
+            <a href="checkout.html"
+               class="carrinho"
+               aria-label="Abrir carrinho de compras">
+
+                <i class="fa fa-shopping-cart"></i>
+
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ÁREA DOS PRODUTOS -->
+
+    <main class="produtos">
+
+        <!-- PRODUTO 1 -->
+
+        <section class="card-produto">
+
+            <img src="./img/bolo.jpg"
+                 alt="Bolo de chocolate confeitado">
+
+            <h2>Bolo de Chocolate</h2>
+
+            <p class="validade">
+                Validade: 30/05/2026
+            </p>
+
+            <p class="valor">
+                R$ 89,90
+            </p>
+
+            <button class="btn-add"
+                    onclick="adicionarCarrinho(1)">
+
+                +1
+
+            </button>
+
+        </section>
+
+        <!-- PRODUTO 2 -->
+
+        <section class="card-produto">
+
+            <img src="img/cupcake.jpg"
+                 alt="Cupcake de morango">
+
+            <h2>Cupcake de Morango</h2>
+
+            <p class="validade">
+                Validade: 28/05/2026
+            </p>
+
+            <p class="valor">
+                R$ 14,90
+            </p>
+
+            <button class="btn-add"
+                    onclick="adicionarCarrinho(2)">
+
+                +1
+
+            </button>
+
+        </section>
+
+        <!-- PRODUTO 3 -->
+
+        <section class="card-produto">
+
+            <img src="img/torta.jpg"
+                 alt="Torta de limão">
+
+            <h2>Torta de Limão</h2>
+
+            <p class="validade">
+                Validade: 29/05/2026
+            </p>
+
+            <p class="valor">
+                R$ 59,90
+            </p>
+
+            <button class="btn-add"
+                    onclick="adicionarCarrinho(3)">
+
+                +1
+
+            </button>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL LOGIN -->
+
+    <div id="modalLogin"
+         class="modal">
+
+        <div class="modal-conteudo">
+
+            <h2>Login</h2>
+
+            <input type="text"
+                   id="txtUsuario"
+                   placeholder="Usuário"
+                   aria-label="Usuário">
+
+            <input type="password"
+                   id="txtSenha"
+                   placeholder="Senha"
+                   aria-label="Senha">
+
+            <button onclick="validarLogin()">
+
+                Entrar
+
+            </button>
+
+            <button onclick="fecharLogin()">
+
+                Fechar
+
+            </button>
+
+            <p id="msgLogin"></p>
+
+        </div>
+
+    </div>
+
+    <!-- VLIBRAS -->
+
+    <div vw class="enabled">
+
+        <div vw-access-button class="active"></div>
+
+        <div vw-plugin-wrapper>
+
+            <div class="vw-plugin-top-wrapper"></div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT VLibras -->
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+    <script>
+
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+    </script>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ABRIR LOGIN
+
+        function abrirLogin() {
+
+            document.getElementById("modalLogin").style.display = "flex";
+
+        }
+
+        // FECHAR LOGIN
+
+        function fecharLogin() {
+
+            document.getElementById("modalLogin").style.display = "none";
+
+        }
+
+        // VALIDAR LOGIN
+
+        function validarLogin() {
+
+            let usuario = document.getElementById("txtUsuario").value;
+
+            let senha = document.getElementById("txtSenha").value;
+
+            // EXEMPLO SIMPLES
+
+            if (usuario === "admin" && senha === "123") {
+
+                document.getElementById("btnLogin").innerHTML = usuario;
+
+                fecharLogin();
+
+            }
+            else {
+
+                document.getElementById("msgLogin").innerHTML =
+                    "Falha no login";
+
+            }
+
+        }
+
+        // ADICIONAR AO CARRINHO
+
+        function adicionarCarrinho(idProduto) {
+
+            alert("Produto " + idProduto + " adicionado ao carrinho!");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
